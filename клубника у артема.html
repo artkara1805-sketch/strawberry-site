@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Artem's Strawberry Farm | Свежесть и Вкус</title>
+    <style>
+        /* --- Основные Настройки и Цвета --- */
+        :root {
+            --bright-red: #ff3366;
+            --dark-red: #c2185b;
+            --fresh-green: #4caf50;
+            --dark-green: #1b5e20;
+            --cream: #fff9fb;
+            --text-dark: #2c3e50;
+            --shadow: 0 10px 30px rgba(0,0,0,0.08);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif; /* Рекомендую подключить Google Fonts */
+            background-color: var(--cream);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        a { text-decoration: none; color: inherit; transition: var(--transition); }
+        ul { list-style: none; }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* --- Шапка (Header) --- */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 15px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            backdrop-filter: blur(5px);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--bright-red);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a:hover {
+            color: var(--bright-red);
+            transform: translateY(-2px);
+        }
+
+        /* --- Главная Секция (Hero) --- */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.5)), 
+                        url('https://images.unsplash.com/photo-1518131661159-a29d5b4d455d?q=80&w=1920') no-repeat center center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            margin-top: 0; /* Так как header fixed */
+        }
+
+        .hero-content h1 {
+            font-size: 4rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 15px 40px;
+            background: var(--bright-red);
+            color: white;
+            border-radius: 50px;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 15px rgba(255, 51, 102, 0.3);
+        }
+
+        .btn:hover {
+            background: white;
+            color: var(--bright-red);
+            transform: scale(1.05);
+        }
+
+        /* --- Секция "О нас" (About) --- */
+        .about {
+            padding: 100px 0;
+            background: white;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: var(--dark-red);
+            margin-bottom: 60px;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 4px;
+            background: var(--fresh-green);
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-image img {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+        }
+
+        .about-text h3 {
+            font-size: 1.8rem;
+            color: var(--bright-red);
+            margin-bottom: 20px;
+        }
+
+        /* --- Галерея Клубники (Gallery) --- */
+        .gallery {
+            padding: 100px 0;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            height: 300px;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            color: white;
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        /* --- Секция "Почему мы" (Features) --- */
+        .features {
+            padding: 100px 0;
+            background: var(--bright-red);
+            color: white;
+        }
+
+        .features .section-title { color: white; }
+        .features .section-title::after { background: white; }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            text-align: center;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: var(--transition);
+        }
+
+        .feature-card:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-10px);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        /* --- Контакты (Contact) --- */
+        .contact {
+            padding: 100px 0;
+            background: white;
+        }
+
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+
+        .contact-info h3 { margin-bottom: 20px; color: var(--dark-red); }
+
+        .contact-list li {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .contact-form input, .contact-form textarea {
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 15px;
+            border: 1px solid #eee;
+            border-radius: 10px;
+            background: var(--cream);
+        }
+
+        .contact-form textarea { height: 150px; resize: none; }
+
+        /* --- Подвал (Footer) --- */
+        footer {
+            background: var(--text-dark);
+            color: rgba(255, 255, 255, 0.6);
+            padding: 50px 0;
+            text-align: center;
+        }
+
+        .footer-logo {
+            font-size: 1.8rem;
+            color: var(--bright-red);
+            font-weight: 800;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        @media (max-width: 768px) {
+            .hero-content h1 { font-size: 2.5rem; }
+            .about-grid, .contact-content, .features-grid { grid-template-columns: 1fr; }
+            .nav-links { display: none; } /* Простое скрытие меню для мобильных */
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <nav>
+                <a href="#" class="logo">🍓 Artem's Farm</a>
+                <ul class="nav-links">
+                    <li><a href="#about">О нас</a></li>
+                    <li><a href="#gallery">Галерея</a></li>
+                    <li><a href="#features">Почему мы</a></li>
+                    <li><a href="#contact">Контакты</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content container">
+            <h1>Самая Свежая Клубника</h1>
+            <p>Прямиком с поля Артема к вашему столу. Экологически чистая, невероятно сладкая и ароматная.</p>
+            <a href="#gallery" class="btn">Смотреть Сорта</a>
+        </div>
+    </section>
+
+    <section id="about" class="about">
+        <div class="container">
+            <h2 class="section-title">Наша История</h2>
+            <div class="about-grid">
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1596156730101-44755f13f101?q=80&w=600" alt="Артем на поле">
+                </div>
+                <div class="about-text">
+                    <h3>Привет, я Артем!</h3>
+                    <p>Все началось с небольшой грядки на даче. Моя страсть к выращиванию идеальной клубники переросла в настоящее семейное дело. Я контролирую каждый этап: от посадки рассады до сборки каждой ягодки вручную.</p>
+                    <br>
+                    <p>Мы не используем вредные химикаты. Только солнце, вода и наша любовь.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery" class="gallery">
+        <div class="container">
+            <h2 class="section-title">Наш Урожай</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1460142646399-6f976a441366?q=80&w=600" alt="Сорт 1">
+                    <div class="gallery-overlay">
+                        <h4>Сорт "Альбион"</h4>
+                        <p>Крупная, плотная, очень сладкая.</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1549416878-19cf32956e88?q=80&w=600" alt="Клубника в корзине">
+                    <div class="gallery-overlay">
+                        <h4>Утренняя Сборка</h4>
+                        <p>Каждое утро собираем свежую.</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1610660601340-9b307bf54955?q=80&w=600" alt="Клубника в разрезе">
+                    <div class="gallery-overlay">
+                        <h4>Сочная мякоть</h4>
+                        <p>Идеальна для десертов.</p>
+                    </div>
+                </div>
+                 <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1588616110196-857c0a9e70f6?q=80&w=600" alt="Свежие ягоды">
+                    <div class="gallery-overlay">
+                        <h4>Сорт "Хоней"</h4>
+                        <p>Ранний сорт с насыщенным вкусом.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="features" class="features">
+        <div class="container">
+            <h2 class="section-title">Наши Секреты</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <span class="feature-icon">☀️</span>
+                    <h3>100% Органика</h3>
+                    <p>Только натуральные удобрения и бережный уход.</p>
+                </div>
+                <div class="feature-card">
+                    <span class="feature-icon">🚜</span>
+                    <h3>Собственное Поле</h3>
+                    <p>Выращиваем сами, не перепродаем чужое.</p>
+                </div>
+                <div class="feature-card">
+                    <span class="feature-icon">🚀</span>
+                    <h3>Быстрая Доставка</h3>
+                    <p>Доставляем ягоду в день сборки, пока она свежая.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="section-title">Связаться со мной</h2>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h3>Артем Strawberry</h3>
+                    <p>Хотите сделать заказ или задать вопрос? Пишите или звоните!</p>
+                    <br>
+                    <ul class="contact-list">
+                        <li>📍 Мое поле: Бельцкий  Край</li>
+                        <li>📞 Тел: 067695242</li>
+                        <li>✉️ Email: artem@strawberry.ru</li>
+                        <li>🐙 GitHub: <a href="https://artkara1805-sketch.github.io/strawberry-site/" style="color:var(--bright-red)">artkara1805-sketch</a></li>
+                    </ul>
+                </div>
+                <div class="contact-form">
+                    <input type="text" placeholder="Ваше Имя">
+                    <input type="email" placeholder="Ваш Email">
+                    <textarea placeholder="Ваш Заказ или Вопрос"></textarea>
+                    <button class="btn">Отправить Заявку</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <span class="footer-logo">🍓 Artem's Farm</span>
+            <p>&copy; 2026 Artem Strawberry Project. Все права защищены ягодами.</p>
+            <p style="font-size: 0.8rem; margin-top: 10px;">Разработано Артемом специально для GitHub.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
